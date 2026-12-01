@@ -131,7 +131,7 @@
             "$other": {
               ".validate": false
             },
-            ".write": "(auth != null && (auth.uid == 'kjk86LonpVfk83NfpajQrhGxvOv1' || (auth.token.email_verified == true && root.child('users').child(auth.uid).child('status').val() == 'approved'))) && !data.exists() && newData.exists() && (!root.child('ledger').child($month).child($studentId).child('receipt').exists() || (auth != null && auth.uid == 'kjk86LonpVfk83NfpajQrhGxvOv1')) && root.child('students').child($studentId).exists() && root.child('students').child($studentId).child('deleted').val() != true",
+            ".write": "(auth != null && (auth.uid == 'kjk86LonpVfk83NfpajQrhGxvOv1' || (auth.token.email_verified == true && root.child('users').child(auth.uid).child('status').val() == 'approved'))) && !data.exists() && newData.exists() && (!root.child('ledger').child($month).child($studentId).child('receipt').exists() || (auth != null && auth.uid == 'kjk86LonpVfk83NfpajQrhGxvOv1')) && root.child('students').child($studentId).exists() && root.child('students').child($studentId).child('deleted').val() != true && (auth.uid == 'kjk86LonpVfk83NfpajQrhGxvOv1' || newData.child('attendanceSessionId').exists())",
             "account": {
               ".validate": "newData.val() == 'bank' || newData.val() == 'cash'"
             },
@@ -139,7 +139,7 @@
               ".validate": "newData.isString() && newData.val() == root.child('users').child(auth.uid).child('name').val()"
             },
             "attendanceSessionId": {
-              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100 && (root.child('attendance').child($studentId).child('sessions').child(newData.val()).exists() || root.child('attendanceChangeHeads').child($studentId).child(newData.val()).exists() || root.child('importedAttendance').child($studentId).child(newData.val().replace('import-','').replace('_0','').replace('_1','')).child('sessions').child(newData.val()).exists())"
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100 && (root.child('attendance').child($studentId).child('sessions').child(newData.val()).exists() || root.child('attendanceChangeHeads').child($studentId).child(newData.val()).exists() || root.child('importedAttendance').child($studentId).child(newData.val().replace('import-','').replace('_0','').replace('_1','')).child('sessions').child(newData.val()).exists()) && (!root.child('attendanceChangeHeads').child($studentId).child(newData.val()).exists() || root.child('attendanceChanges').child($studentId).child(newData.val()).child(root.child('attendanceChangeHeads').child($studentId).child(newData.val()).val()).child('action').val() != 'delete')"
             },
             "appliedCents": {
               ".validate": "newData.isNumber() && newData.val() % 1 == 0 && newData.val() >= 0 && newData.val() <= newData.parent().child('amountCents').val() && (newData.val() == 0 || newData.parent().child('attendanceSessionId').exists())"
@@ -449,12 +449,15 @@
             "$other": {
               ".validate": false
             },
-            ".write": "(auth != null && (auth.uid == 'kjk86LonpVfk83NfpajQrhGxvOv1' || (auth.token.email_verified == true && root.child('users').child(auth.uid).child('status').val() == 'approved'))) && !data.exists() && newData.exists() && root.child('students').child($studentId).exists() && root.child('students').child($studentId).child('deleted').val() != true",
+            ".write": "(auth != null && (auth.uid == 'kjk86LonpVfk83NfpajQrhGxvOv1' || (auth.token.email_verified == true && root.child('users').child(auth.uid).child('status').val() == 'approved'))) && !data.exists() && newData.exists() && root.child('students').child($studentId).exists() && root.child('students').child($studentId).child('deleted').val() != true && (auth.uid == 'kjk86LonpVfk83NfpajQrhGxvOv1' || newData.child('attendanceSessionId').exists())",
             "account": {
               ".validate": "newData.val() == 'bank' || newData.val() == 'cash'"
             },
             "receivedByName": {
               ".validate": "newData.isString() && newData.val() == root.child('users').child(auth.uid).child('name').val()"
+            },
+            "attendanceSessionId": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 100 && (root.child('attendance').child($studentId).child('sessions').child(newData.val()).exists() || root.child('attendanceChangeHeads').child($studentId).child(newData.val()).exists() || root.child('importedAttendance').child($studentId).child(newData.val().replace('import-','').replace('_0','').replace('_1','')).child('sessions').child(newData.val()).exists()) && (!root.child('attendanceChangeHeads').child($studentId).child(newData.val()).exists() || root.child('attendanceChanges').child($studentId).child(newData.val()).child(root.child('attendanceChangeHeads').child($studentId).child(newData.val()).val()).child('action').val() != 'delete')"
             }
           }
         }

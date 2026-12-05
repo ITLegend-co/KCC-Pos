@@ -135,3 +135,5 @@ button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #91
 .attendance-calendar-nav{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;text-align:center;margin-left:auto}.panelhead>.attendance-calendar-nav{width:auto}.attendance-calendar-nav button{padding:8px;width:44px!important;min-height:44px}#attendanceDetailBody .history-item{display:block;padding:16px 0}#attendanceDetailBody .history-item h3{margin:0 0 10px}#attendanceDetailBody .history-item p{margin:8px 0;line-height:1.6}#attendanceDetailBody small{display:block}.calendar-day small{white-space:nowrap}@media(max-width:700px){.panelhead>.attendance-calendar-nav{width:100%}}
 
 .payment-filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:12px 0}.payment-filters .check{display:flex;align-items:center;gap:8px}.payment-filters input[type=checkbox]{width:18px;height:18px;margin:0}
+
+#unpaidDetailDialog{width:min(620px,95vw)}.unpaid-session{padding:12px 0;border-top:1px solid #dce5df}.unpaid-session h3{margin:0 0 8px;font-size:1rem}.unpaid-session p{margin:6px 0}
